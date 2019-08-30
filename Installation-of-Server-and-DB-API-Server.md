@@ -24,6 +24,9 @@
     1. To install it just issue `npm install -g http-server` command in your terminal window
     2. To use it, go to the directory that contains all the file. In this case `RobotON Server/`
     3. In the terminal issue the command which will start the server in port 8080
+        ```
+        http-server ./ -p8080
+        ```
 
 * ## The way I used (not preferred)
     * The reason why this is not preferred is that this server was set up to listen to any incoming changes from Github. If there were any changes, it would start the auto compiler. However, the server would get knocked offline, since it wouldn't know how to handle some request
