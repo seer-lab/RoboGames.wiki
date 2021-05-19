@@ -82,8 +82,8 @@
 ## DB Server Installation
 * ## Installation
     * To use the DB such that the game can be communicated with server, we are going to use the `./RobotON DB` Directory
-    1. In the terminal, type `mongod`, this will start the DB server. If the command `mongod` is not found, you may have to set the appropriate path. If it does launches but quickly closes, then you may have to set the `/data/db` directory in your system
-    2. In another Terminal, type `npm start`
+    1. In the terminal, type `mongod`, this will start the DB server. If the command `mongod` is not found, you may have to set the appropriate path. If it does launches but quickly closes, then you may have to set the `/data/db` directory in your system. Make sure to type 'mongod' in the drive that the '/data/db' directory is located in.
+    2. In another Terminal, navigate to the location of './RobotON DB' Directory and type `npm start`
     3. You are done! :)
 * ## What does it store?
 The model on which the DB store data is :
@@ -200,6 +200,11 @@ The model on which the DB store data is :
 Well Assuming you have the game compiled for web, and you know the directory, There are two options
 1. Put the game folder, where the Game File server is located, and all you have to do is enter in the browser `<URL>:<Port>\(BuildFolderName)`
 2. Using the lazy way in Installing the Server, Go into the build file, and launch `http-server` from there
+
+In terms of compiling the game for the web, make sure to have WebGL support for unity in the build settings make sure to build with WebGL. Make sure that Title Screen is the first scene in the build. 
+
+You will want to build the game inside the './RobotON Server' Directory, that way you have the correct assets and to simplify launching the server.
+After you are done building navigate to './RobotON Server' and launch 'http-server' from there.
 
 <a name="installPorts"></a>
 # What about ports?
