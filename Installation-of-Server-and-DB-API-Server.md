@@ -13,7 +13,7 @@
 1. To use either of the servers, you must have Nodejs installed. 
 (https://nodejs.org/en/)
 2. To use the Database, you must have MongoDB installed (https://docs.mongodb.com/manual/installation/)
-3. We are going to need the server file and the API file. This is located at https://github.com/Ibrahimmushtaq98/RobotON/tree/ServerBranch in `./RobotON DB`, `./RobotON Server` and `./Bat-Term` (Just download the branch, and use that three file)
+3. We are going to need the server file and the API file. This is located at https://github.com/sqrlab/RoboGames in `./RobotON DB`, `./RobotON Server` and `./Bat-Term` (Just download the branch, and use that three file)
 
 
 <a name="installServer"></a>
