@@ -119,58 +119,43 @@ The model on which the DB store data is :
         totalPoint: String,
         timeBonus: String,
         finalEnergy: String,
-        tools :[{
-            name: String,
-            correctLine: String,
-            reqTask: String,
-            compTask: String,
-            timeTool: String,
-            lineUsed: String
-        }],
-        states :[{
+        AdaptiveCategorization: String,
+        AdaptiveMode: String,
+        HintMode: String,
+        failures: String,
+        hitByEnemy: String,
+        failedToolUse: String,
+        bugLine: Number,
+        idleTime: Number,
+        events : [{
+            eventName: String,
+            eventType: String,
+            line: Number,
+            success: Boolean,
+            elapsedTime: String,
+            realTime: String,
             preEnergy: String,
             finEnergy: String,
-            toolName: String,
             position: {
-                line: String,
                 x_pos: String,
-                y_pos: String
+                y_pos: String,
             },
-            progress: String,
-            time: String,
-            timestamp: String
-        }],
-        obstacle: [{
-            name: String,
-            line: String
-        }],
-        obstacleState: [{
-            name: String,
-            preEnergy: String,
-            finEnergy: String,
-            position: {
-                line:String,
-                x_pos:String,
-                y_pos:String
-            },
-            timestamp: String
-        }],
-        enemy: [{
-            name: String,
-            preEnergy: String,
-            finEnergy: String,
-            position: {
-                line:String,
-                x_pos:String,
-                y_pos:String
-            },
-            timestamp: String
-
+            comment: String,
         }],
     }]
-});
+})
+
+var courseSchema = new mongoose.Schema({
+    courseCode:{
+        type: String,
+        unique: true,
+        required: 'Please Enter your course code!'
+    },
+    students: [roboSchema],
+})
 ```
 * ## API Call Usage
+Work in progress so these may change:
 ### For RoboON
     
 |             URL endpoint             |  Method  |                                                                What it does                                                                |
@@ -213,6 +198,15 @@ Assuming you have port forwarded some other ports than the one I used, it is rea
 * For the `http-server`, just set the `-p` argument with the port number you like
 * For `./RobotON Server`, just set the port number in `server.js` to whatever you like, the same thing with `./RobotON DB`
 * I would suggest leaving mongo port not forwarded, and kept the same
+
+<a name="Docker"></a>
+# Using Docker for production server
+
+We have a separate branch at [https://github.com/Mvtj22/ServerDockerFileSQR](https://github.com/Mvtj22/ServerDockerFileSQR) that has the file structure and dockerfile you need to make the docker image. 
+
+You'll want to make 2 separate Docker images. One for the RobotON DB and then another for RobotON Server. 
+* For the RobotON DB just go into the folder and then create the docker image there.
+* For the RobotON Server you will see the index.html that is a simple webpage to redirect to the different game modes, change the links to redirect where the server is. Then but your build of each game in their respective folders and create the Docker Image once in the RobotON Server Folder.
 
 ## That's it
 ### If there is any problem/question, just send me an email, and I'll reply as quickly as I could
